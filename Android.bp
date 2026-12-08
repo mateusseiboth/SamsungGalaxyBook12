@@ -1,0 +1,19 @@
+// Brightness of the OLED panel of the Samsung Galaxy Book 12 (SM-W720): the panel takes its brightness
+// and color profile through DisplayPort AUX writes, not through the backlight class. Built for
+// LineageOS for PCs (device/pc/pc_x86_64, rootdir/pc-oled.sh runs it on that model only).
+cc_binary {
+    name: "pc-oled-brightness",
+    vendor: true,
+    srcs: [
+        "brightness/brightness.c",
+        "brightness/dpAux.c",
+        "brightness/main.c",
+        "brightness/tables.c",
+    ],
+    cflags: [
+        "-D_GNU_SOURCE",
+        "-Wno-error",
+        "-Wno-unused-variable",
+        "-Wno-unused-parameter",
+    ],
+}
